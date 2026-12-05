@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated responsive images (scripts/optimize-images.mjs)
+/public/_img/
+
+# cloudflare
+.wrangler/

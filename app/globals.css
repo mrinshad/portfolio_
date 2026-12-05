@@ -1,26 +1,167 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
+/* ── Design tokens ─────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #08080a;
+  --foreground: #f3f1ea;
+  --surface: #111114;
+  --surface-2: #17171b;
+  --muted: #807f78;
+  --line: rgba(243, 241, 234, 0.1);
+  --line-strong: rgba(243, 241, 234, 0.22);
+  --accent: #ff3b1d;
+  --accent-2: #ff6a3d;
+  --gutter: 2.5rem;
+  --section: 9rem;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-wipe: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+
+  --font-display: var(--font-anton), "Anton", sans-serif;
+  --font-sans: var(--font-onest), "Onest", sans-serif;
+
+  --text-hero: 28rem;
+  --text-hero--line-height: 0.78;
+  --text-mega: 13rem;
+  --text-mega--line-height: 0.86;
+  --text-display: 7.5rem;
+  --text-display--line-height: 0.9;
+  --text-h1: 5rem;
+  --text-h1--line-height: 0.95;
+  --text-h2: 3.25rem;
+  --text-h2--line-height: 1;
+  --text-h3: 1.75rem;
+  --text-h3--line-height: 1.15;
+  --text-lead: 1.375rem;
+  --text-lead--line-height: 1.45;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Rem-based adaptive grid (authored against 1920px / 16px) ─ */
+html {
+  font-size: 16px;
+  background: var(--background);
+}
+@media (max-width: 1920px) {
+  html { font-size: 0.833333vw; }
+}
+@media (max-width: 1440px) {
+  html { font-size: 1.111111vw; }
+}
+@media (max-width: 1024px) {
+  html { font-size: 1.5625vw; }
+}
+@media (max-width: 640px) {
+  html { font-size: 4.444444vw; }
+  :root { --gutter: 16px; }
 }
 
+/* ── Base ──────────────────────────────────────────────────── */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Text reveal primitives ────────────────────────────────── */
+.rv-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+.rv-unit {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform: translateY(var(--rv-from, 110%));
+  opacity: 0;
+  transition:
+    transform var(--rv-dur, 800ms) var(--rv-ease, var(--ease-expo)) var(--rv-delay, 0ms),
+    opacity var(--rv-dur, 800ms) var(--rv-ease, var(--ease-expo)) var(--rv-delay, 0ms);
+}
+.is-in .rv-unit,
+.rv-unit.is-in {
+  transform: none;
+  opacity: 1;
+}
+
+/* Fade/slide block */
+.rv-block {
+  transform: translateY(var(--rv-y, 24px)) scale(var(--rv-scale, 1));
+  opacity: 0;
+  transition:
+    transform var(--rv-dur, 560ms) var(--ease-expo) var(--rv-delay, 0ms),
+    opacity var(--rv-dur, 560ms) var(--ease-expo) var(--rv-delay, 0ms);
+}
+.rv-block.is-in {
+  transform: none;
+  opacity: 1;
+}
+
+/* ── Marquee ───────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 22s linear infinite;
+}
+
+/* ── Impact grid dividers ──────────────────────────────────── */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .stat-cell:nth-child(2n) {
+    border-left: 1px solid var(--line);
+    padding-left: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .stat-cell:not(:nth-child(4n + 1)) {
+    border-left: 1px solid var(--line);
+    padding-left: 2rem;
+  }
+}
+
+/* ── Reduced motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .rv-unit,
+  .rv-block {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .preloader {
+    display: none !important;
+  }
 }
