@@ -38,9 +38,11 @@ You don't need to touch the components to update the site.
 | Name, roles, hero tagline/blurb | `heroName`, `hero` |
 | Page title, description, keywords, domain | `meta` |
 | Marquee words | `marquee` |
+| Verse under the marquee | `verse` |
 | Story + principles | `story` |
 | Projects (Ventures) | `ventures.items` |
 | Stats | `impact.stats` |
+| Work history + education | `experience` |
 | Testimonials | `voices.items` (1 item = full-width quote; 2+ = selectable list) |
 | Email, socials, footer | `contact` |
 
@@ -74,7 +76,7 @@ After changing content, bump `LAST_UPDATED` in `app/sitemap.ts`.
 
 ```
 app/            layout, page, global styles, SEO routes, icons, share images
-components/     Hero, SiteNav, Preloader, Sections (Story, Ventures, Impact, Voices, Contact),
+components/     Hero, SiteNav, Preloader, Sections (Verse, Story, Ventures, Impact, Experience, Voices, Contact),
                 LiquidImage (hover distortion), RevealText / Reveal (scroll reveals), SmoothScroll
 content/        site.ts: all site content
 lib/motion.ts   Lenis control, in-view hook, spring helper

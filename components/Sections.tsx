@@ -43,6 +43,42 @@ export function Marquee() {
   );
 }
 
+/* ── Verse ───────────────────────────────────────────────── */
+export function Verse() {
+  const { verse } = site;
+  return (
+    <section aria-label="Verse" className="px-(--gutter) pt-(--section)">
+      <figure className="flex flex-col items-center text-center">
+        <blockquote>
+          <p className="text-[1.125rem] leading-[1.4] font-medium tracking-[-0.01em] whitespace-nowrap sm:text-h3">
+            <span className="text-accent">“</span>
+            <RevealText
+              text={verse.text}
+              mode="words"
+              stagger={40}
+              duration={700}
+              easing="var(--ease-quart)"
+              from="18px"
+              mask={false}
+            />
+            <span className="text-accent">”</span>
+          </p>
+        </blockquote>
+        <Reveal
+          as="figcaption"
+          delay={400}
+          y={8}
+          className="mt-4 flex items-center gap-2.5 text-[0.625rem] tracking-[0.2em] text-muted uppercase sm:mt-5 sm:gap-3 sm:text-eyebrow sm:tracking-[0.22em]"
+        >
+          <span className="h-px w-4 bg-accent sm:w-6" />
+          {verse.source}
+          <span className="h-px w-4 bg-accent sm:w-6" />
+        </Reveal>
+      </figure>
+    </section>
+  );
+}
+
 /* ── Story ───────────────────────────────────────────────── */
 export function Story() {
   const { story } = site;
@@ -136,7 +172,7 @@ export function Ventures() {
                 dim={0.18}
                 className="aspect-[16/11] w-full rounded-[0.125rem]"
               />
-              <div className="mt-6 flex items-start justify-between gap-6 border-t border-line pt-5">
+              <div className="mt-6 flex flex-col-reverse gap-2 border-t border-line pt-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                 <div>
                   <h3 className="text-h3 font-semibold tracking-[-0.01em] transition-colors duration-[340ms] ease-out group-hover:text-accent">
                     {v.name}
@@ -145,7 +181,7 @@ export function Ventures() {
                     {v.blurb}
                   </p>
                 </div>
-                <p className="shrink-0 text-right text-eyebrow tracking-[0.18em] text-muted uppercase">
+                <p className="shrink-0 text-eyebrow tracking-[0.18em] text-muted uppercase sm:text-right">
                   {v.year}
                 </p>
               </div>
@@ -191,6 +227,77 @@ export function Impact() {
           </Reveal>
         ))}
       </dl>
+    </section>
+  );
+}
+
+/* ── Experience ──────────────────────────────────────────── */
+export function Experience() {
+  const { experience: ex } = site;
+  const row =
+    "group grid grid-cols-1 gap-3 border-t border-line py-8 last:border-b sm:grid-cols-12 sm:items-center sm:gap-(--gutter) lg:py-10";
+
+  return (
+    <section id="experience" className="px-(--gutter) py-(--section)">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <Eyebrow>{ex.eyebrow}</Eyebrow>
+          <RevealText
+            as="h2"
+            text={ex.heading}
+            className={`${headingCls} mt-6 block max-w-[14ch] text-h2 leading-[0.95] sm:text-h1 sm:leading-[0.95]`}
+          />
+        </div>
+        <p className="text-eyebrow tracking-[0.22em] text-muted uppercase">
+          {ex.since}
+        </p>
+      </div>
+
+      <ul className="mt-16">
+        {ex.roles.map((r, i) => (
+          <Reveal as="li" key={r.company} delay={i * 90} className={row}>
+            <p className="flex items-center gap-2 text-eyebrow tracking-[0.18em] text-muted uppercase tabular-nums sm:col-span-3">
+              {r.current && (
+                <span
+                  className="size-1.5 rounded-full bg-accent"
+                  aria-label="Current"
+                />
+              )}
+              {r.period}
+            </p>
+            <h3
+              className={`${headingCls} text-h2 leading-none transition-colors duration-[340ms] ease-out group-hover:text-accent sm:col-span-5`}
+            >
+              {r.company}
+            </h3>
+            <div className="sm:col-span-4 sm:text-right">
+              <p className="text-body">{r.role}</p>
+              <p className="mt-1 text-eyebrow tracking-[0.18em] text-muted uppercase">
+                {r.location}
+              </p>
+            </div>
+          </Reveal>
+        ))}
+      </ul>
+
+      <Reveal className="mt-24">
+        <Eyebrow>{ex.educationEyebrow}</Eyebrow>
+      </Reveal>
+      <ul className="mt-8">
+        {ex.education.map((e, i) => (
+          <Reveal as="li" key={e.degree} delay={i * 90} className={row}>
+            <p className="text-eyebrow tracking-[0.18em] text-muted uppercase tabular-nums sm:col-span-3">
+              {e.period}
+            </p>
+            <h3 className="text-h3 font-semibold tracking-[-0.01em] sm:col-span-5">
+              {e.degree}
+            </h3>
+            <p className="text-body text-muted sm:col-span-4 sm:text-right">
+              {e.school}
+            </p>
+          </Reveal>
+        ))}
+      </ul>
     </section>
   );
 }

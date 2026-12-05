@@ -51,6 +51,7 @@ export const site = {
     { label: "Story", href: "#story" },
     { label: "Ventures", href: "#ventures" },
     { label: "Impact", href: "#impact" },
+    { label: "Experience", href: "#experience" },
     { label: "Voices", href: "#voices" },
     { label: "Contact", href: "#contact" },
   ],
@@ -74,7 +75,17 @@ export const site = {
     // video: { webm: "/assets/hero/hero.webm", mov: "/assets/hero/hero.mov" },
   },
 
-  marquee: ["Build With Purpose", "Keep It Simple", "Take Ownership", "Stay Curious"],
+  marquee: [
+    "Build With Purpose",
+    "Keep It Simple",
+    "Take Ownership",
+    "Stay Curious",
+  ],
+
+  verse: {
+    text: "Indeed, with hardship comes ease.",
+    source: "Surah Ash-Sharh · 94:6",
+  },
 
   story: {
     eyebrow: "The Story",
@@ -111,8 +122,9 @@ export const site = {
       {
         name: "Byten",
         category: "Software & Technology",
-        year: "2025–Present",
-        outcome: "7 products developed, 2 live in production, 4 client deployments.",
+        year: "2025 — Now",
+        outcome:
+          "7 products developed, 2 live in production, 4 client deployments.",
         blurb:
           "Co-founded a software development venture and lead a team of three developers, building business applications and software products across different domains.",
         image: asset("ventures/byten.webp"),
@@ -157,6 +169,62 @@ export const site = {
       { value: "7", label: "Products developed" },
       { value: "2", label: "Products live in production" },
       { value: "4", label: "Client deployments" },
+    ],
+  },
+
+  experience: {
+    eyebrow: "Experience",
+    heading: "Where I've built.",
+    since: "2021 — Now",
+    roles: [
+      {
+        company: "Byten",
+        role: "Co-founder & Lead Developer",
+        period: "2025 — Now",
+        location: "Remote",
+        current: true,
+      },
+      {
+        company: "TCS",
+        role: "Full-Stack Developer",
+        period: "2025 — 2026",
+        location: "Chennai",
+        current: false,
+      },
+      {
+        company: "Veynad",
+        role: "Full-Stack Developer · Contract",
+        period: "2025",
+        location: "Melbourne · Remote",
+        current: false,
+      },
+      {
+        company: "Griantek",
+        role: "Full-Stack Developer",
+        period: "2024 — 2025",
+        location: "Kochi",
+        current: false,
+      },
+      {
+        company: "Wizzo",
+        role: "Full-Stack Developer",
+        period: "2021 — 2022",
+        location: "Chemmad",
+        current: false,
+      },
+    ],
+    educationEyebrow: "Education",
+    education: [
+      {
+        degree: "B.Tech, Computer Science (Data Science)",
+        school: "Mar Athanasius College of Engineering",
+        period: "2021 — 2024",
+      },
+      {
+        degree: "Diploma, Computer Engineering",
+        school: "AKNM GPTC Thirurangadi",
+        period: "2018 — 2021",
+      },
     ],
   },
 
