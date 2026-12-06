@@ -102,6 +102,24 @@ export function Story() {
               <p>{p}</p>
             </Reveal>
           ))}
+          <Reveal delay={180} duration={520} className="mt-10 max-w-[46ch]">
+            <p className="text-eyebrow tracking-[0.2em] text-muted uppercase">
+              {site.meta.location} · @{site.meta.handle}
+            </p>
+            <ul
+              aria-label="Core technologies"
+              className="mt-4 flex flex-wrap gap-2"
+            >
+              {story.stack.map((tech) => (
+                <li
+                  key={tech}
+                  className="border border-line px-3 py-1 text-eyebrow tracking-[0.14em] text-muted uppercase"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
 
         <ul className="lg:col-span-6 lg:pt-2">
@@ -165,7 +183,7 @@ export function Ventures() {
             <article className="group">
               <LiquidImage
                 src={v.image}
-                alt={v.name}
+                alt={v.imageAlt}
                 placeholderLabel={v.name}
                 objectPosition="center top"
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -393,7 +411,7 @@ export function Voices() {
             >
               <LiquidImage
                 src={v.image}
-                alt={v.name}
+                alt={v.imageAlt ?? v.name}
                 intensity={22}
                 vignette={false}
                 sizes="(max-width: 640px) 100vw, 16rem"
@@ -442,6 +460,9 @@ export function ContactFooter() {
           <p className="mt-4 text-eyebrow tracking-[0.22em] text-muted uppercase">
             {contact.tagline}
           </p>
+          <p className="mt-2 text-eyebrow tracking-[0.18em] text-muted uppercase">
+            {site.meta.location} · {site.meta.url.replace("https://www.", "")}
+          </p>
         </div>
         <nav aria-label="Social" className="lg:col-span-3">
           <ul className="flex flex-col gap-2">
@@ -450,7 +471,7 @@ export function ContactFooter() {
                 <a
                   href={s.href}
                   target="_blank"
-                  rel="noreferrer noopener"
+                  rel="me noopener noreferrer"
                   className="group inline-flex items-center gap-0 text-body text-muted transition-colors hover:gap-2 hover:text-foreground"
                 >
                   <span className="h-px w-0 bg-accent transition-[width] duration-300 ease-out group-hover:w-6" />

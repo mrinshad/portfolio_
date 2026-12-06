@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     firstName: "Mohammed",
     lastName: "Rinshad",
+    username: meta.handle,
   },
   twitter: {
     card: "summary_large_image",

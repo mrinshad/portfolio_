@@ -11,8 +11,11 @@ export function Preloader() {
   const [phase, setPhase] = useState<Phase>("count");
 
   useEffect(() => {
-    if (prefersReducedMotion()) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- skip intro entirely
+    if (
+      prefersReducedMotion() ||
+      window.sessionStorage.getItem("mr_preloaded") === "1"
+    ) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- skip intro when already seen or reduced motion
       setPhase("done");
       return;
     }
@@ -23,7 +26,7 @@ export function Preloader() {
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / 2000);
+      const t = Math.min(1, (now - start) / 800);
       // linear-ish with a soft finish
       const eased =
         t < 0.85 ? t : 0.85 + (1 - Math.pow(1 - (t - 0.85) / 0.15, 2)) * 0.15;
@@ -31,14 +34,15 @@ export function Preloader() {
       if (t < 1) raf = requestAnimationFrame(tick);
       else {
         setPhase("fade");
-        timers.push(window.setTimeout(() => setPhase("wipe"), 300 + 200));
+        timers.push(window.setTimeout(() => setPhase("wipe"), 200 + 150));
         timers.push(
           window.setTimeout(
             () => {
+              window.sessionStorage.setItem("mr_preloaded", "1");
               setPhase("done");
               startScroll();
             },
-            300 + 200 + 650,
+            200 + 150 + 550,
           ),
         );
       }
@@ -61,7 +65,7 @@ export function Preloader() {
       className="preloader fixed inset-0 z-[100] flex flex-col items-start justify-end gap-3 p-(--gutter) sm:flex-row sm:items-end sm:justify-between sm:gap-4"
       style={{
         transform: phase === "wipe" ? "translateY(-100%)" : "translateY(0)",
-        transition: "transform 650ms var(--ease-wipe)",
+        transition: "transform 550ms var(--ease-wipe)",
         pointerEvents: phase === "wipe" ? "none" : "auto",
       }}
     >

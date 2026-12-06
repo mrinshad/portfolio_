@@ -44,10 +44,13 @@ export function Hero() {
   const [base, setBase] = useState<number | null>(null);
   useFitName(nameRef);
 
-  // Start the entrance after the preloader (or immediately with reduced motion).
+  // Start the entrance after the preloader (or immediately on repeat visit / reduced motion).
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- read client-only media query once
-    setBase(prefersReducedMotion() ? 0 : REVEAL_DELAY);
+    const skip =
+      prefersReducedMotion() ||
+      window.sessionStorage.getItem("mr_preloaded") === "1";
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read client-only media query / session once
+    setBase(skip ? 0 : REVEAL_DELAY);
   }, []);
   const ready = base !== null;
   const d = (ms: number) => (base ?? 0) + ms;
@@ -59,7 +62,7 @@ export function Hero() {
     >
       {/* Top row */}
       <div className="relative z-30 flex flex-col gap-8 px-(--gutter) pt-28 sm:flex-row sm:items-start sm:justify-between sm:pt-32">
-        <h2 className="font-display text-h3 leading-[1.05] tracking-[-0.01em] uppercase sm:text-h2 sm:leading-[1.05]">
+        <p className="font-display text-h3 leading-[1.05] tracking-[-0.01em] uppercase sm:text-h2 sm:leading-[1.05]">
           {hero.roles.map((r, i) => (
             <RevealText
               key={r}
@@ -70,7 +73,7 @@ export function Hero() {
               duration={760}
             />
           ))}
-        </h2>
+        </p>
 
         <Reveal
           trigger={ready}
@@ -94,7 +97,7 @@ export function Hero() {
           bare
           src={hero.portrait}
           video={hero.video}
-          alt={`Portrait of ${site.shortName}`}
+          alt={hero.portraitAlt}
           intensity={30}
           objectPosition="center bottom"
           preload
@@ -114,9 +117,9 @@ export function Hero() {
       {/* Giant name */}
       <h1
         ref={nameRef}
-        aria-label={site.name}
         className="absolute inset-x-0 bottom-0 z-10 flex translate-y-[6%] flex-col items-center font-display text-mega leading-[0.78] tracking-[-0.01em] text-accent uppercase sm:text-hero sm:leading-[0.78]"
       >
+        <span className="sr-only">{site.name}</span>
         {heroName.map((line, i) => (
           <span
             key={line}

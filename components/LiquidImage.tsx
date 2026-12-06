@@ -86,6 +86,7 @@ export function LiquidImage({
   }, [intensity]);
 
   const showMedia = src && !failed;
+  const usesImgTag = Boolean(showMedia && !video);
   const mediaStyle = {
     filter: `url(#${filterId})`,
     objectPosition,
@@ -94,8 +95,8 @@ export function LiquidImage({
   return (
     <figure
       ref={figRef}
-      role="img"
-      aria-label={alt}
+      role={usesImgTag ? undefined : "img"}
+      aria-label={usesImgTag ? undefined : alt}
       className={`relative overflow-hidden ${bare ? "" : "bg-surface"} ${className}`}
     >
       <svg aria-hidden className="pointer-events-none absolute h-0 w-0">
@@ -157,7 +158,7 @@ export function LiquidImage({
             className="object-cover"
             style={mediaStyle}
             src={src}
-            alt=""
+            alt={alt}
             fill
             sizes={sizes}
             preload={preload}

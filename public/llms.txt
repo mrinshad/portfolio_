@@ -1,0 +1,35 @@
+# Mohammed Rinshad P. (mrinshad)
+
+> Official portfolio of Mohammed Rinshad P. (also known as Rinshad, Rinshad Morayur, and mrinshad) — Co-founder & Full-Stack Engineer from Morayur, Malappuram, Kerala, India.
+
+## Identity & Location
+- Full Name: Mohammed Rinshad P.
+- Handle: mrinshad / @rrinshad._
+- Location: Morayur, Malappuram, Kerala, India
+- Role: Co-founder & Lead Developer at Byten; Full-Stack Engineer
+- Official Website: https://www.mrinshad.site
+- Email: rinshadmorayur09@gmail.com
+
+## Official Profiles
+- Website: https://www.mrinshad.site
+- LinkedIn: https://www.linkedin.com/in/mrinshad/
+- GitHub: https://github.com/mrinshad
+- Instagram: https://www.instagram.com/rrinshad._/
+
+## Ventures & Products
+- **Byten** (2025 — Now): Software development venture co-founded by Mohammed Rinshad, leading a team of three developers (7 products developed, 2 live in production, 4 client deployments).
+- **EduByte** (2025): School management and accounting ERP platform covering student enrollment, fee collection, payroll, transport, and financial operations. Live at a school with 186 students and 33 staff.
+- **byteSTRATA** (2026): Industrial ERP platform for quarry and crusher businesses covering dispatch, inventory, party ledgers, financial management, and reporting (16 modules, 25 backend services, 14 reports).
+- **byteFlow** (2026): Kanban-based project management application with 56 REST endpoints and 31 real-time Socket.IO events, used daily by the Byten team.
+
+## Experience & Education
+- Byten — Co-founder & Lead Developer (2025 — Now, Remote)
+- TCS — Full-Stack Developer (2025 — 2026, Chennai)
+- Veynad — Full-Stack Developer · Contract (2025, Melbourne · Remote)
+- Griantek — Full-Stack Developer (2024 — 2025, Kochi)
+- Wizzo — Full-Stack Developer (2021 — 2022, Chemmad)
+- B.Tech, Computer Science (Data Science) — Mar Athanasius College of Engineering (2021 — 2024)
+- Diploma, Computer Engineering — AKNM GPTC Thirurangadi (2018 — 2021)
+
+## Core Technologies
+- Next.js, React, TypeScript, Node.js, PostgreSQL, Socket.IO, ERP & SaaS Systems, Cloudflare

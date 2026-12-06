@@ -110,8 +110,8 @@ export function RevealText({
       ref={ref}
       className={`${className ?? ""}${play ? " is-in" : ""}`}
       style={{ ...vars, ...style }}
-      aria-label={text}
     >
+      <span className="sr-only">{text}</span>
       <span aria-hidden>{children}</span>
     </Tag>
   );

@@ -21,16 +21,24 @@ export const site = {
   shortName: "Mohammed Rinshad",
 
   meta: {
-    title: "Mohammed Rinshad — Co-founder & Full-Stack Engineer",
+    title: "Mohammed Rinshad P. (mrinshad) — Co-founder & Full-Stack Engineer",
     description:
-      "Mohammed Rinshad is a co-founder and full-stack engineer building business software, SaaS products, and practical technology solutions.",
+      "Official portfolio of Mohammed Rinshad P. (mrinshad), a co-founder and full-stack engineer from Morayur, Kerala, building Byten, EduByte, byteSTRATA, and byteFlow.",
     /** Canonical origin (mrinshad.site redirects here). */
     url: "https://www.mrinshad.site",
-    location: "Kerala, India",
+    handle: "mrinshad",
+    instagramHandle: "rrinshad._",
+    location: "Morayur, Malappuram, Kerala, India",
     keywords: [
       "Mohammed Rinshad",
       "Mohammed Rinshad P",
+      "Mohammed Rinshad P.",
       "Rinshad",
+      "Rinshad Morayur",
+      "mrinshad",
+      "mrinshad.site",
+      "rrinshad._",
+      "Rinshad Kerala",
       "full-stack engineer",
       "software engineer Kerala",
       "co-founder",
@@ -39,6 +47,7 @@ export const site = {
       "ERP developer",
       "Next.js developer",
       "React developer",
+      "TypeScript",
       "Node.js",
       "PostgreSQL",
       "EduByte",
@@ -63,7 +72,9 @@ export const site = {
       "Co-founder and full-stack engineer. I lead small teams and turn business ideas into software that ships — from architecture to production.",
     scrollCue: "Scroll to enter",
     // Transparent cut-out, 3:2 landscape (1536×1024), subject centred and cut off at the bottom.
-    portrait: asset("hero/portrait-me.webp"),
+    portrait: asset("hero/mohammed-rinshad-portrait.webp"),
+    portraitAlt:
+      "Portrait of Mohammed Rinshad P. (mrinshad), Co-founder & Full-Stack Engineer",
     /**
      * Optional looping hero video. It MUST have a transparent background,
      * or it shows as a box behind you (plain .mp4 / H.264 can't be transparent).
@@ -91,8 +102,18 @@ export const site = {
     eyebrow: "The Story",
     heading: "Building with purpose. Engineering with conviction.",
     paragraphs: [
-      "I'm Mohammed Rinshad, a software engineer and co-founder passionate about building products that solve real-world business problems. My work spans frontend engineering, backend architecture, database design, and cloud infrastructure. Through Byten, I've been building and leading a small engineering team, turning ideas into practical software across different business domains.",
+      "I'm Mohammed Rinshad P. (mrinshad), a software engineer and co-founder from Morayur, Malappuram, Kerala, India, passionate about building products that solve real-world business problems. My work spans frontend engineering, backend architecture, database design, and cloud infrastructure. Through Byten, I've been building and leading a small engineering team, turning ideas into practical software across different business domains.",
       "I believe good engineering isn't about making things unnecessarily complex. It's about understanding the problem, making thoughtful decisions, and delivering solutions that work.",
+    ],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Socket.IO",
+      "ERP & SaaS Systems",
+      "Cloudflare",
     ],
     // DRAFT descriptions — rewrite in your own words (or set body to "" to hide).
     principles: [
@@ -128,6 +149,7 @@ export const site = {
         blurb:
           "Co-founded a software development venture and lead a team of three developers, building business applications and software products across different domains.",
         image: asset("ventures/byten.webp"),
+        imageAlt: "Byten software development venture led by Mohammed Rinshad",
       },
       {
         name: "EduByte",
@@ -138,6 +160,7 @@ export const site = {
         blurb:
           "A school management and accounting platform covering student enrollment, fee collection, payroll, transport, and financial operations.",
         image: asset("ventures/edubyte.webp"),
+        imageAlt: "EduByte school management and ERP platform interface",
       },
       {
         name: "byteSTRATA",
@@ -147,6 +170,7 @@ export const site = {
         blurb:
           "An ERP platform for quarry and crusher businesses, covering dispatch, inventory, party ledgers, financial management, and reporting.",
         image: asset("ventures/bytestrata.webp"),
+        imageAlt: "byteSTRATA industrial ERP platform dashboard",
       },
       {
         name: "byteFlow",
@@ -157,6 +181,7 @@ export const site = {
         blurb:
           "A Kanban-based project management application for organising tasks, tracking progress, and managing team workflows.",
         image: asset("ventures/byteflow.webp"),
+        imageAlt: "byteFlow Kanban project management application",
       },
     ],
   },
@@ -239,6 +264,7 @@ export const site = {
         role: "EduByte",
         // Kids covE School website — the EduByte client.
         image: asset("voices/edubyte.webp") as string | null,
+        imageAlt: "EduByte testimonial from School Management Team",
       },
     ],
   },
@@ -254,9 +280,10 @@ export const site = {
     socials: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/mrinshad/" },
       { label: "GitHub", href: "https://github.com/mrinshad" },
+      { label: "Instagram", href: "https://www.instagram.com/rrinshad._/" },
     ],
   },
 } as const;
 
-/** Hero entrance baseline — matches the preloader (2000ms count + ~500ms wipe). */
-export const REVEAL_DELAY = 2500;
+/** Hero entrance baseline — matches the preloader (800ms count + ~350ms wipe). */
+export const REVEAL_DELAY = 1150;
