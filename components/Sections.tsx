@@ -461,7 +461,7 @@ export function ContactFooter() {
             {contact.tagline}
           </p>
           <p className="mt-2 text-eyebrow tracking-[0.18em] text-muted uppercase">
-            {site.meta.location} · {site.meta.url.replace("https://www.", "")}
+            {site.meta.location} · {site.meta.url.replace(/^https?:\/\/(www\.)?/, "")}
           </p>
         </div>
         <nav aria-label="Social" className="lg:col-span-3">

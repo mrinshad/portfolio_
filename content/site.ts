@@ -24,8 +24,8 @@ export const site = {
     title: "Mohammed Rinshad P. (mrinshad) — Co-founder & Full-Stack Engineer",
     description:
       "Official portfolio of Mohammed Rinshad P. (mrinshad), a co-founder and full-stack engineer from Morayur, Kerala, building Byten, EduByte, byteSTRATA, and byteFlow.",
-    /** Canonical origin (mrinshad.site redirects here). */
-    url: "https://www.mrinshad.site",
+    /** Canonical origin (www.mrinshad.site redirects here). */
+    url: "https://mrinshad.site",
     handle: "mrinshad",
     instagramHandle: "rrinshad._",
     location: "Morayur, Malappuram, Kerala, India",

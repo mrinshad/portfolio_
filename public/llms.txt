@@ -7,11 +7,11 @@
 - Handle: mrinshad / @rrinshad._
 - Location: Morayur, Malappuram, Kerala, India
 - Role: Co-founder & Lead Developer at Byten; Full-Stack Engineer
-- Official Website: https://www.mrinshad.site
+- Official Website: https://mrinshad.site
 - Email: rinshadmorayur09@gmail.com
 
 ## Official Profiles
-- Website: https://www.mrinshad.site
+- Website: https://mrinshad.site
 - LinkedIn: https://www.linkedin.com/in/mrinshad/
 - GitHub: https://github.com/mrinshad
 - Instagram: https://www.instagram.com/rrinshad._/

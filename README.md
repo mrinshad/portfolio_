@@ -107,7 +107,7 @@ The site is a fully static export (`out/`) served by [Workers static assets](htt
 
 - `public/_headers` sets caching (immutable `/_next/static`, 30 days for images) and security headers.
 - Unknown URLs serve the custom 404 page.
-- Canonical domain: `content/site.ts` → `meta.url` (`https://www.mrinshad.site`). Add the custom domain under the Worker → Settings → Domains & Routes.
+- Canonical domain: `content/site.ts` → `meta.url` (`https://mrinshad.site`). Add the custom domain under the Worker → Settings → Domains & Routes.
 
 ## Credits
 
